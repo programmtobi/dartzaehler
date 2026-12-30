@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Dartzähler</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1015">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dartzähler">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="setup" class="screen" hidden>
+  <h1>Neues Spiel</h1>
+
+  <section>
+    <h2>Spieler</h2>
+    <div id="names"></div>
+    <button id="addPlayer" class="quiet">Spieler hinzufügen</button>
+  </section>
+
+  <section>
+    <h2>Startpunkte</h2>
+    <div class="choice">
+      <label><input type="radio" name="start" value="301"><span>301</span></label>
+      <label><input type="radio" name="start" value="501" checked><span>501</span></label>
+      <label><input type="radio" name="start" value="custom"><span>Eigene</span></label>
+    </div>
+    <div id="customBox" hidden>
+      <input id="custom" class="text" type="text" inputmode="numeric" maxlength="4" autocomplete="off"
+             placeholder="Punkte eingeben" aria-label="Eigene Startpunkte" aria-describedby="customError">
+      <p id="customError" role="alert"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Erster Pfeil</h2>
+    <div class="choice">
+      <label><input type="radio" name="in" value="any" checked><span>Beliebig</span></label>
+      <label><input type="radio" name="in" value="double"><span>Double</span></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Letzter Pfeil</h2>
+    <div class="choice">
+      <label><input type="radio" name="out" value="any"><span>Beliebig</span></label>
+      <label><input type="radio" name="out" value="double" checked><span>Double</span></label>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="back" class="quiet">Zurück zum Spiel</button>
+    <button id="start" class="primary">Spiel starten</button>
+  </div>
+</main>
+
+<main id="play" class="screen" hidden>
+  <div id="players"></div>
+  <div id="turn">
+    <div class="slot"></div><div class="slot"></div><div class="slot"></div>
+    <div id="total"></div>
+  </div>
+  <p id="message" role="status"></p>
+  <div id="pad">
+    <button class="mult double" data-mult="2" aria-pressed="false">Double</button>
+    <button class="mult triple" data-mult="3" aria-pressed="false">Triple</button>
+    <div id="numbers"></div>
+    <button id="bull" class="key">25</button>
+    <button id="miss" class="key">0</button>
+  </div>
+  <div class="actions">
+    <button id="menu" class="quiet">Neu</button>
+    <button id="undo" class="quiet">Zurück</button>
+    <button id="next" class="primary">Weiter</button>
+  </div>
+</main>
+
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
